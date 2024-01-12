@@ -1,0 +1,104 @@
+{
+  "accounts": [
+    {
+      "id": "acc-bright",
+      "name": "Brightline Retail",
+      "industry": "RETAIL",
+      "website": "brightline.example",
+      "phone": "+94 11 555 0101",
+      "annualRevenue": 2400000,
+      "owner": "Nimal"
+    },
+    {
+      "id": "acc-helix",
+      "name": "HelixSoft",
+      "industry": "TECHNOLOGY",
+      "website": "helixsoft.example",
+      "phone": "+94 11 555 0199",
+      "annualRevenue": 5100000,
+      "owner": "Amaya"
+    }
+  ],
+  "contacts": [
+    {
+      "firstName": "Kasun",
+      "lastName": "Silva",
+      "email": "kasun@brightline.example",
+      "phone": "+94 77 111 2222",
+      "accountId": "acc-bright",
+      "jobTitle": "Procurement Lead"
+    },
+    {
+      "firstName": "Dilini",
+      "lastName": "Jayasuriya",
+      "email": "dilini@helixsoft.example",
+      "phone": "+94 71 333 4444",
+      "accountId": "acc-helix",
+      "jobTitle": "CTO"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Ruwan Bandara",
+      "company": "Island Foods",
+      "email": "ruwan@islandfoods.example",
+      "source": "WEBSITE",
+      "status": "NEW",
+      "estimatedValue": 12000
+    },
+    {
+      "name": "Sara Ahmed",
+      "company": "MedCare",
+      "email": "sara@medcare.example",
+      "source": "EVENT",
+      "status": "QUALIFIED",
+      "estimatedValue": 30000
+    }
+  ],
+  "deals": [
+    {
+      "title": "POS rollout - 40 stores",
+      "accountId": "acc-bright",
+      "amount": 85000,
+      "stage": "NEGOTIATION",
+      "closeDate": "2025-01-15"
+    },
+    {
+      "title": "Cloud migration",
+      "accountId": "acc-helix",
+      "amount": 42000,
+      "stage": "PROPOSAL",
+      "closeDate": "2025-02-01"
+    }
+  ],
+  "activities": [
+    {
+      "subject": "Demo call with Kasun",
+      "type": "CALL",
+      "accountId": "acc-bright",
+      "dueDate": "2024-12-12",
+      "completed": false,
+      "notes": "Show inventory sync"
+    }
+  ],
+  "campaigns": [
+    {
+      "name": "Year-end promo 2024",
+      "channel": "EMAIL",
+      "startDate": "2024-12-01",
+      "endDate": "2024-12-31",
+      "budget": 3000,
+      "leadsGenerated": 46
+    }
+  ],
+  "tickets": [
+    {
+      "subject": "Login issue on portal",
+      "accountId": "acc-helix",
+      "priority": "HIGH",
+      "status": "OPEN",
+      "assignee": "Amaya",
+      "description": "SSO redirect loop"
+    }
+  ]
+}
