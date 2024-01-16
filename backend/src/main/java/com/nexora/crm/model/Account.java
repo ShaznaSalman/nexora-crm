@@ -12,3 +12,15 @@ public class Account extends BaseEntity {
     @NotBlank(message = "Company is required")
     private String name;
 
+    @Pattern(regexp = "TECHNOLOGY|RETAIL|FINANCE|HEALTHCARE|MANUFACTURING|OTHER")
+    private String industry;
+
+    private String website;
+
+    private String phone;
+
+    @PositiveOrZero
+    private Double annualRevenue;
+
+    private String owner;
+}
