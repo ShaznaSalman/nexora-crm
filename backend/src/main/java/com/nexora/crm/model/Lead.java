@@ -13,3 +13,17 @@ public class Lead extends BaseEntity {
     @NotBlank(message = "Name is required")
     private String name;
 
+    private String company;
+
+    @Email
+    private String email;
+
+    @Pattern(regexp = "WEBSITE|REFERRAL|EVENT|COLD_CALL|SOCIAL")
+    private String source;
+
+    @Pattern(regexp = "NEW|CONTACTED|QUALIFIED|CONVERTED|LOST")
+    private String status;
+
+    @PositiveOrZero
+    private Double estimatedValue;
+}
