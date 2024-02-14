@@ -14,3 +14,12 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
+/**
+ * Roles: STAFF can view, add and edit records; MANAGER can also run workflow actions
+ * (approvals, conversions, payroll runs) and read the audit log; ADMIN can also delete records,
+ * manage users and see sent alerts.
+ */
+@Configuration
+@EnableMethodSecurity
+public class SecurityConfig {
+
