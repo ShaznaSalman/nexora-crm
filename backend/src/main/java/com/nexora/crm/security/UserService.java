@@ -45,3 +45,21 @@ public class UserService {
         this.audit = audit;
     }
 
+    public AuthUser authenticate(String username, String password) {
+        String key = normalize(username);
+        Failures f = failures.get(key);
+        if (f != null && f.lockedUntil() > System.currentTimeMillis()) {
+            throw new UnauthorizedException("Too many failed attempts. Try again in a few minutes.");
+        }
+        Optional<Map<String, Object>> user = findByUsername(key)
+                .filter(u -> password != null && encoder.matches(password, (String) u.get("passwordHash")));
+        if (user.isEmpty()) {
+            int count = (f == null ? 0 : f.count()) + 1;
+            boolean lock = count >= MAX_FAILURES;
+            failures.put(key, new Failures(lock ? 0 : count, lock ? System.currentTimeMillis() + LOCK_MILLIS : 0));
+            throw new UnauthorizedException("Invalid username or password");
+        }
+        failures.remove(key);
+        return toAuthUser(user.get());
+    }
+
