@@ -130,3 +130,13 @@ public class UserService {
         return toView(doc);
     }
 
+    public void delete(String id, String currentUsername) {
+        Map<String, Object> doc = store.findById(COLLECTION, id).orElseThrow(() -> new ResourceNotFoundException("User", id));
+        if (Objects.equals(doc.get("username"), currentUsername)) throw new ConflictException("You cannot delete your own account");
+        store.inTransaction(() -> {
+            store.delete(COLLECTION, id);
+            audit.record("DELETE", COLLECTION, id, "User " + doc.get("username"));
+            return null;
+        });
+    }
+
