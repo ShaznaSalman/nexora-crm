@@ -140,3 +140,34 @@ public class UserService {
         });
     }
 
+    /**
+     * First start only. Development: three demo accounts. Production: a single "admin" whose
+     * password comes from ADMIN_INITIAL_PASSWORD (or is generated and logged once), and who must
+     * change it at first sign-in.
+     */
+    public void createDefaultAccountsIfEmpty(boolean demoAccounts, String initialAdminPassword) {
+        if (!store.findAll(COLLECTION).isEmpty()) return;
+        if (demoAccounts) {
+            create(new UserRequest("admin", "System Administrator", "ADMIN", "admin123"), false);
+            create(new UserRequest("manager", "Department Manager", "MANAGER", "manager123"), false);
+            create(new UserRequest("staff", "Staff Member", "STAFF", "staff123"), false);
+            log.warn("Development mode: created demo accounts admin/admin123, manager/manager123, staff/staff123.");
+            return;
+        }
+        String password = initialAdminPassword;
+        if (password == null || password.isBlank()) {
+            password = randomPassword();
+            log.warn("Created user 'admin' with one-time password: {} (you will be asked to change it at first sign-in)", password);
+        } else {
+            log.info("Created user 'admin' with the password from ADMIN_INITIAL_PASSWORD (change required at first sign-in)");
+        }
+        create(new UserRequest("admin", "System Administrator", "ADMIN", password), true);
+    }
+
+    private void apply(Map<String, Object> doc, UserRequest req) {
+        doc.put("username", normalize(req.getUsername()));
+        doc.put("fullName", req.getFullName());
+        doc.put("role", req.getRole());
+        if (req.getPassword() != null && !req.getPassword().isBlank()) doc.put("passwordHash", encoder.encode(req.getPassword()));
+    }
+
