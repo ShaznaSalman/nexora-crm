@@ -171,3 +171,17 @@ public class UserService {
         if (req.getPassword() != null && !req.getPassword().isBlank()) doc.put("passwordHash", encoder.encode(req.getPassword()));
     }
 
+    private static void checkStrength(String password) {
+        if (password == null || password.length() < MIN_PASSWORD) {
+            throw new BadRequestException("Password must be at least " + MIN_PASSWORD + " characters");
+        }
+    }
+
+    private static String randomPassword() {
+        String chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
+        SecureRandom r = new SecureRandom();
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < 16; i++) sb.append(chars.charAt(r.nextInt(chars.length())));
+        return sb.toString();
+    }
+
