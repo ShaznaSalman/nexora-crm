@@ -30,3 +30,14 @@ public class DataSeeder implements CommandLineRunner {
     private final boolean demoAccounts;
     private final String initialAdminPassword;
 
+    public DataSeeder(List<AbstractCrudService<? extends BaseEntity>> services, UserService users,
+                      @Value("${app.seed-demo-data:false}") boolean seedDemoData,
+                      @Value("${app.demo-accounts:false}") boolean demoAccounts,
+                      @Value("${app.initial-admin-password:}") String initialAdminPassword) {
+        this.services = services;
+        this.users = users;
+        this.seedDemoData = seedDemoData;
+        this.demoAccounts = demoAccounts;
+        this.initialAdminPassword = initialAdminPassword;
+    }
+
