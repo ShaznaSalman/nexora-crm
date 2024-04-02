@@ -27,3 +27,21 @@ public abstract class AbstractCrudService<T extends BaseEntity> {
     private AuditService audit;
     private Set<String> fields;
 
+    protected AbstractCrudService(AbstractRepository<T> repository) {
+        this.repository = repository;
+    }
+
+    @Autowired
+    public void setEvents(ApplicationEventPublisher events) {
+        this.events = events;
+    }
+
+    @Autowired
+    public void setAudit(AuditService audit) {
+        this.audit = audit;
+    }
+
+    public AbstractRepository<T> repository() {
+        return repository;
+    }
+
