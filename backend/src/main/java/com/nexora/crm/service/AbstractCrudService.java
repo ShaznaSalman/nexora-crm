@@ -74,3 +74,18 @@ public abstract class AbstractCrudService<T extends BaseEntity> {
         return PageResponse.of(rows.stream().map(repository::toEntity).toList(), p, s);
     }
 
+    public T findById(String id) {
+        return repository.findById(id).orElseThrow(() -> new ResourceNotFoundException(repository.collection(), id));
+    }
+
+    public T create(T entity) {
+        return repository.inTransaction(() -> {
+            entity.setId(null);
+            entity.setCreatedAt(null);
+            prepare(entity, null);
+            T saved = repository.save(entity);
+            audit("CREATE", saved, null);
+            return saved;
+        });
+    }
+
