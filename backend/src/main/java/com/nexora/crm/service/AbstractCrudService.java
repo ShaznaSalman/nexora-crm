@@ -101,3 +101,22 @@ public abstract class AbstractCrudService<T extends BaseEntity> {
         });
     }
 
+    /** Saves a record keeping its id (used for demo data and imports). */
+    public T importRecord(T entity) {
+        return repository.inTransaction(() -> {
+            prepare(entity, null);
+            T saved = repository.save(entity);
+            audit("IMPORT", saved, null);
+            return saved;
+        });
+    }
+
+    public void delete(String id) {
+        repository.inTransaction(() -> {
+            findById(id);
+            repository.deleteById(id);
+            if (audit != null) audit.record("DELETE", repository.collection(), id, "Deleted");
+            return null;
+        });
+    }
+
