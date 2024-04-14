@@ -120,3 +120,16 @@ public abstract class AbstractCrudService<T extends BaseEntity> {
         });
     }
 
+    public String exportCsv(String query) {
+        List<Map<String, Object>> rows = search(query).stream().map(Json::toMap).toList();
+        LinkedHashSet<String> headers = new LinkedHashSet<>(List.of("id"));
+        headers.addAll(fieldNames());
+        StringBuilder sb = new StringBuilder(String.join(",", headers)).append("\r\n");
+        for (Map<String, Object> r : rows) {
+            StringJoiner line = new StringJoiner(",");
+            headers.forEach(h -> line.add(csv(r.get(h))));
+            sb.append(line).append("\r\n");
+        }
+        return sb.toString();
+    }
+
