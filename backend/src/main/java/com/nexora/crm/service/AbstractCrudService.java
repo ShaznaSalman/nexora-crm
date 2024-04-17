@@ -133,3 +133,15 @@ public abstract class AbstractCrudService<T extends BaseEntity> {
         return sb.toString();
     }
 
+    private void prepare(T entity, T previous) {
+        resolveReferences(entity);
+        if (events != null) events.publishEvent(new BeforeSaveEvent<>(entity, previous));
+        beforeSave(entity);
+    }
+
+    private void audit(String action, T now, T before) {
+        if (audit != null) {
+            audit.recordChange(action, repository.collection(), now.getId(), before == null ? null : Json.toMap(before), Json.toMap(now));
+        }
+    }
+
