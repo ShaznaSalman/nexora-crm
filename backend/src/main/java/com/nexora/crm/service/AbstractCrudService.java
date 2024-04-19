@@ -145,3 +145,23 @@ public abstract class AbstractCrudService<T extends BaseEntity> {
         }
     }
 
+    /** Property names of the entity: the only fields the API lets you sort by. */
+    private Set<String> fieldNames() {
+        if (fields == null) {
+            try {
+                fields = new LinkedHashSet<>(Json.toMap(repository.entityType().getDeclaredConstructor().newInstance()).keySet());
+            } catch (ReflectiveOperationException e) {
+                throw new IllegalStateException(e);
+            }
+        }
+        return fields;
+    }
+
+    /** Checks linked record ids and copies their display names onto the record. */
+    protected void resolveReferences(T entity) {
+    }
+
+    /** Hook for derived fields. */
+    protected void beforeSave(T entity) {
+    }
+
