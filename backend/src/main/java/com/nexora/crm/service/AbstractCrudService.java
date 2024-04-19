@@ -165,3 +165,20 @@ public abstract class AbstractCrudService<T extends BaseEntity> {
     protected void beforeSave(T entity) {
     }
 
+    protected static <R extends BaseEntity> String refName(AbstractRepository<R> repo, String id,
+                                                           Function<R, String> display, String label) {
+        if (id == null || id.isBlank()) return null;
+        return repo.findById(id).map(display)
+                .orElseThrow(() -> new BadRequestException("Unknown " + label + ": " + id));
+    }
+
+    protected static String join(String... parts) {
+        StringJoiner j = new StringJoiner(" ");
+        for (String p : parts) if (p != null && !p.isBlank()) j.add(p);
+        return j.toString();
+    }
+
+    protected static double nz(Double d) {
+        return d == null ? 0 : d;
+    }
+
