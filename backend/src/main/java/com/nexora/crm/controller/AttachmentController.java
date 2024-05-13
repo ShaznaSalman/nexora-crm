@@ -13,3 +13,24 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
 
+@RestController
+@RequestMapping("/api/attachments")
+public class AttachmentController {
+    private final AttachmentService attachments;
+
+    public AttachmentController(AttachmentService attachments) {
+        this.attachments = attachments;
+    }
+
+    @GetMapping
+    public List<Map<String, Object>> list(@RequestParam String collection, @RequestParam String recordId) {
+        return attachments.list(collection, recordId);
+    }
+
+    @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @ResponseStatus(HttpStatus.CREATED)
+    public Map<String, Object> upload(@RequestParam String collection, @RequestParam String recordId,
+                                      @RequestParam("file") MultipartFile file) {
+        return attachments.upload(collection, recordId, file);
+    }
+
