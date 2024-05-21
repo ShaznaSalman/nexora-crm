@@ -40,3 +40,19 @@ public class DashboardController {
         this.ticketRepository = ticketRepository;
     }
 
+    @GetMapping
+    public Map<String, Object> dashboard() {
+        Map<String, Object> stats = new LinkedHashMap<>();
+        stats.put("accounts", summarize(accountRepository.findAll(), x -> x.getIndustry(), null));
+        stats.put("contacts", summarize(contactRepository.findAll(), null, null));
+        stats.put("leads", summarize(leadRepository.findAll(), x -> x.getStatus(), x -> x.getEstimatedValue() == null ? 0 : x.getEstimatedValue().doubleValue()));
+        stats.put("deals", summarize(dealRepository.findAll(), x -> x.getStage(), x -> x.getAmount() == null ? 0 : x.getAmount().doubleValue()));
+        stats.put("activities", summarize(activityRepository.findAll(), x -> x.getType(), null));
+        stats.put("campaigns", summarize(campaignRepository.findAll(), x -> x.getChannel(), x -> x.getBudget() == null ? 0 : x.getBudget().doubleValue()));
+        stats.put("tickets", summarize(ticketRepository.findAll(), x -> x.getStatus(), null));
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("dataStore", dataStore.backendName());
+        body.put("collections", stats);
+        return body;
+    }
+
