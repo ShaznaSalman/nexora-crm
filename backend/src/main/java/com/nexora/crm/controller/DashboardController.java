@@ -22,3 +22,21 @@ public class DashboardController {
     private final CampaignRepository campaignRepository;
     private final TicketRepository ticketRepository;
 
+    public DashboardController(DataStore dataStore,
+                               AccountRepository accountRepository,
+                               ContactRepository contactRepository,
+                               LeadRepository leadRepository,
+                               DealRepository dealRepository,
+                               ActivityRepository activityRepository,
+                               CampaignRepository campaignRepository,
+                               TicketRepository ticketRepository) {
+        this.dataStore = dataStore;
+        this.accountRepository = accountRepository;
+        this.contactRepository = contactRepository;
+        this.leadRepository = leadRepository;
+        this.dealRepository = dealRepository;
+        this.activityRepository = activityRepository;
+        this.campaignRepository = campaignRepository;
+        this.ticketRepository = ticketRepository;
+    }
+
