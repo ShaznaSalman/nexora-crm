@@ -14,3 +14,16 @@ import com.nexora.crm.service.LeadService;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api/leads")
+public class LeadConversionController {
+    private final LeadService leads;
+    private final AccountService accounts;
+    private final ContactService contacts;
+    private final DealService deals;
+    private final DataStore store;
+    private final AuditService audit;
+
