@@ -27,3 +27,13 @@ public class LeadConversionController {
     private final DataStore store;
     private final AuditService audit;
 
+    public LeadConversionController(LeadService leads, AccountService accounts, ContactService contacts, DealService deals,
+                                    DataStore store, AuditService audit) {
+        this.leads = leads;
+        this.accounts = accounts;
+        this.contacts = contacts;
+        this.deals = deals;
+        this.store = store;
+        this.audit = audit;
+    }
+
