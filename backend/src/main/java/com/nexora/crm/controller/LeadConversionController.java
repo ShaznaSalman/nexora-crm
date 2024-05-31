@@ -37,3 +37,18 @@ public class LeadConversionController {
         this.audit = audit;
     }
 
+    /**
+     * Turns a lead into an account (reusing one with the same company name), a contact and an
+     * opening deal worth the lead's estimated value, then marks the lead CONVERTED - all in one transaction.
+     */
+    @PostMapping("/{id}/convert")
+    @PreAuthorize("hasAnyRole('ADMIN','MANAGER')")
+    public Map<String, String> convert(@PathVariable String id) {
+        return store.inTransaction(() -> doConvert(id));
+    }
+
+    private Map<String, String> doConvert(String id) {
+        Lead lead = leads.findById(id);
+        if ("CONVERTED".equals(lead.getStatus())) throw new ConflictException("This lead has already been converted");
+        if ("LOST".equals(lead.getStatus())) throw new ConflictException("Lost leads can't be converted; reopen it first");
+
