@@ -52,3 +52,21 @@ public class LeadConversionController {
         if ("CONVERTED".equals(lead.getStatus())) throw new ConflictException("This lead has already been converted");
         if ("LOST".equals(lead.getStatus())) throw new ConflictException("Lost leads can't be converted; reopen it first");
 
+        String company = lead.getCompany() == null || lead.getCompany().isBlank() ? lead.getName() : lead.getCompany().trim();
+        Account account = accounts.repository().findAll().stream()
+                .filter(a -> a.getName() != null && a.getName().equalsIgnoreCase(company))
+                .findFirst()
+                .orElseGet(() -> {
+                    Account a = new Account();
+                    a.setName(company);
+                    return accounts.create(a);
+                });
+
+        String[] names = lead.getName().trim().split("\\s+", 2);
+        Contact contact = new Contact();
+        contact.setFirstName(names[0]);
+        contact.setLastName(names.length > 1 ? names[1] : null);
+        contact.setEmail(lead.getEmail());
+        contact.setAccountId(account.getId());
+        contact = contacts.create(contact);
+
