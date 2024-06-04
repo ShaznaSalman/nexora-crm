@@ -70,3 +70,18 @@ public class LeadConversionController {
         contact.setAccountId(account.getId());
         contact = contacts.create(contact);
 
+        Deal deal = new Deal();
+        deal.setTitle(company + " - new business");
+        deal.setAccountId(account.getId());
+        deal.setAmount(lead.getEstimatedValue());
+        deal.setStage("PROSPECTING");
+        deal.setCloseDate(LocalDate.now().plusDays(30).toString());
+        deal = deals.create(deal);
+
+        lead.setStatus("CONVERTED");
+        leads.update(id, lead);
+        audit.record("ACTION", "leads", id, "Converted to account " + account.getName() + " and deal " + deal.getTitle());
+        return Map.of("accountId", account.getId(), "contactId", contact.getId(), "dealId", deal.getId(),
+                "message", "Converted: account " + account.getName() + ", contact and deal created");
+    }
+}
