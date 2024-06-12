@@ -43,3 +43,23 @@ public class ReportController {
                 .map(d -> new String[]{d.getTitle(), d.getAccountName(), d.getStage(), PdfBuilder.money(d.getAmount()), d.getCloseDate()})
                 .toList();
 
+        Map<String, String> summary = new LinkedHashMap<>();
+        summary.put("Generated", LocalDate.now().toString());
+        summary.put("Open deals", String.valueOf(open.size()));
+        summary.put("Open pipeline value", PdfBuilder.money(openValue));
+        summary.put("Weighted forecast", PdfBuilder.money(weighted));
+
+        byte[] pdf = new PdfBuilder("Sales pipeline report", "Deals by stage, weighted by stage probability")
+                .keyValues(summary)
+                .heading("By stage")
+                .table(new String[]{"Stage", "Deals", "Value", "Weighted"}, byStage, new float[]{3, 1, 2, 2}, 1, 2, 3)
+                .heading("Open deals")
+                .table(new String[]{"Deal", "Account", "Stage", "Amount", "Close date"}, open, new float[]{4, 3, 2, 2, 2}, 3)
+                .build();
+        return PdfBuilder.response(pdf, "pipeline-report.pdf");
+    }
+
+    private static double nz(Double d) {
+        return d == null ? 0 : d;
+    }
+}
