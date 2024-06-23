@@ -14,3 +14,22 @@ import java.io.UncheckedIOException;
 import java.time.Instant;
 import java.util.*;
 
+/** Files attached to any record (receipts, contracts, CVs...). Metadata in Firestore, bytes in the FileStore. */
+@Service
+public class AttachmentService {
+    public static final String COLLECTION = "attachments";
+    public static final long MAX_BYTES = 10 * 1024 * 1024;
+    private static final Map<String, String> TYPES = Map.ofEntries(
+            Map.entry("pdf", "application/pdf"),
+            Map.entry("png", "image/png"),
+            Map.entry("jpg", "image/jpeg"),
+            Map.entry("jpeg", "image/jpeg"),
+            Map.entry("gif", "image/gif"),
+            Map.entry("webp", "image/webp"),
+            Map.entry("txt", "text/plain"),
+            Map.entry("csv", "text/csv"),
+            Map.entry("doc", "application/msword"),
+            Map.entry("docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"),
+            Map.entry("xls", "application/vnd.ms-excel"),
+            Map.entry("xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"));
+
