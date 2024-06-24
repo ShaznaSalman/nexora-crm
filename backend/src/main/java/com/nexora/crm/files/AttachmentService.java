@@ -46,3 +46,14 @@ public class AttachmentService {
         this.audit = audit;
     }
 
+    public record Download(String fileName, String contentType, byte[] data) {
+    }
+
+    public List<Map<String, Object>> list(String collection, String recordId) {
+        requireRecord(collection, recordId);
+        return store.findAll(COLLECTION).stream()
+                .filter(a -> collection.equals(a.get("collection")) && recordId.equals(a.get("recordId")))
+                .sorted(Comparator.comparing(a -> String.valueOf(a.get("createdAt")), Comparator.reverseOrder()))
+                .toList();
+    }
+
