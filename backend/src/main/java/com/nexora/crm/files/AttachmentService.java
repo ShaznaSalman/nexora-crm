@@ -33,3 +33,16 @@ public class AttachmentService {
             Map.entry("xls", "application/vnd.ms-excel"),
             Map.entry("xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"));
 
+    private final DataStore store;
+    private final FileStore files;
+    private final List<AbstractRepository<? extends BaseEntity>> repositories;
+    private final AuditService audit;
+
+    public AttachmentService(DataStore store, FileStore files,
+                             List<AbstractRepository<? extends BaseEntity>> repositories, AuditService audit) {
+        this.store = store;
+        this.files = files;
+        this.repositories = repositories;
+        this.audit = audit;
+    }
+
