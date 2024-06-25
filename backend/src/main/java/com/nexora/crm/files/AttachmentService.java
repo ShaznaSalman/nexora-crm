@@ -91,3 +91,18 @@ public class AttachmentService {
         return doc;
     }
 
+    public Download download(String id) {
+        Map<String, Object> doc = find(id);
+        return new Download((String) doc.get("fileName"), (String) doc.get("contentType"), files.get((String) doc.get("storagePath")));
+    }
+
+    public void delete(String id) {
+        Map<String, Object> doc = find(id);
+        store.inTransaction(() -> {
+            store.delete(COLLECTION, id);
+            audit.record("DETACH", (String) doc.get("collection"), (String) doc.get("recordId"), "Removed " + doc.get("fileName"));
+            return null;
+        });
+        files.delete((String) doc.get("storagePath"));
+    }
+
