@@ -106,3 +106,20 @@ public class AttachmentService {
         files.delete((String) doc.get("storagePath"));
     }
 
+    private Map<String, Object> find(String id) {
+        return store.findById(COLLECTION, id).orElseThrow(() -> new ResourceNotFoundException("Attachment", id));
+    }
+
+    private void requireRecord(String collection, String recordId) {
+        AbstractRepository<? extends BaseEntity> repo = repositories.stream()
+                .filter(r -> r.collection().equals(collection)).findFirst()
+                .orElseThrow(() -> new BadRequestException("Unknown module: " + collection));
+        if (repo.findById(recordId).isEmpty()) throw new ResourceNotFoundException(collection, recordId);
+    }
+
+    private static String cleanName(String original) {
+        String name = original == null ? "file" : original.replace('\\', '/');
+        name = name.substring(name.lastIndexOf('/') + 1).replaceAll("[^A-Za-z0-9._ -]", "_").trim();
+        return name.isEmpty() ? "file" : name.substring(0, Math.min(name.length(), 120));
+    }
+}
