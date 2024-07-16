@@ -26,3 +26,21 @@ public final class PdfBuilder {
     private final ByteArrayOutputStream out = new ByteArrayOutputStream();
     private final Document doc = new Document(PageSize.A4, 48, 48, 48, 48);
 
+    public PdfBuilder(String title, String subtitle) {
+        PdfWriter.getInstance(doc, out);
+        doc.open();
+        add(new Paragraph("NEXORA CRM", BRAND));
+        Paragraph t = new Paragraph(title, TITLE);
+        t.setSpacingBefore(6);
+        add(t);
+        if (subtitle != null) add(new Paragraph(subtitle, MUTED));
+        spacer();
+    }
+
+    public PdfBuilder heading(String text) {
+        Paragraph p = new Paragraph(text, BOLD);
+        p.setSpacingBefore(10);
+        p.setSpacingAfter(4);
+        return add(p);
+    }
+
