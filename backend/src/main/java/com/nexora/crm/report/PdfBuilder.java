@@ -44,3 +44,13 @@ public final class PdfBuilder {
         return add(p);
     }
 
+    public PdfBuilder keyValues(Map<String, String> rows) {
+        PdfPTable t = new PdfPTable(new float[]{1, 2});
+        t.setWidthPercentage(100);
+        rows.forEach((k, v) -> {
+            t.addCell(cell(k, MUTED, null, Element.ALIGN_LEFT));
+            t.addCell(cell(v == null || v.isBlank() ? "-" : v, BODY, null, Element.ALIGN_LEFT));
+        });
+        return add(t);
+    }
+
