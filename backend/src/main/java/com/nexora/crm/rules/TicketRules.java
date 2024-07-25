@@ -14,3 +14,21 @@ public class TicketRules {
     private static final Set<String> CLOSED = Set.of("RESOLVED", "CLOSED");
     private final NotificationService notifications;
 
+    public TicketRules(NotificationService notifications) {
+        this.notifications = notifications;
+    }
+
+    @EventListener
+    public void beforeSave(BeforeSaveEvent<?> event) {
+        if (!(event.entity() instanceof Ticket t)) return;
+        Ticket prev = (Ticket) event.previous();
+        boolean urgent = "URGENT".equals(t.getPriority()) && (t.getStatus() == null || !CLOSED.contains(t.getStatus()));
+        boolean wasUrgent = prev != null && "URGENT".equals(prev.getPriority());
+        if (urgent && !wasUrgent) {
+            notifications.notifyTeam("URGENT_TICKET", "Urgent ticket: " + t.getSubject(),
+                    "Account: " + (t.getAccountName() == null ? "-" : t.getAccountName())
+                            + "\nAssignee: " + (t.getAssignee() == null ? "unassigned" : t.getAssignee())
+                            + "\n\n" + (t.getDescription() == null ? "" : t.getDescription()));
+        }
+    }
+}
