@@ -1,0 +1,18 @@
+package com.nexora.crm;
+
+import com.nexora.crm.data.DataStore;
+import com.nexora.crm.model.Deal;
+import com.nexora.crm.model.Lead;
+import com.nexora.crm.model.Ticket;
+import com.nexora.crm.repository.ContactRepository;
+import com.nexora.crm.service.TicketService;
+import com.nexora.crm.repository.DealRepository;
+import com.nexora.crm.service.DealService;
+import com.nexora.crm.service.LeadService;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.security.test.context.support.WithMockUser;
+import org.springframework.test.web.servlet.MockMvc;
+
