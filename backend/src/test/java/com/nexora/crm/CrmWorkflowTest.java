@@ -21,3 +21,21 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
+@SpringBootTest(properties = {"spring.profiles.active=dev", "app.firebase.credentials=", "app.files.local-dir=target/test-uploads"})
+@AutoConfigureMockMvc
+class CrmWorkflowTest {
+    @Autowired
+    MockMvc mvc;
+    @Autowired
+    LeadService leads;
+    @Autowired
+    DealService dealService;
+    @Autowired
+    DealRepository deals;
+    @Autowired
+    ContactRepository contacts;
+    @Autowired
+    TicketService tickets;
+    @Autowired
+    DataStore store;
+
