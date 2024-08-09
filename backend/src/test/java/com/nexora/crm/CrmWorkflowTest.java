@@ -39,3 +39,15 @@ class CrmWorkflowTest {
     @Autowired
     DataStore store;
 
+    @Test
+    void urgentTicketsAlertTheTeam() {
+        Ticket t = new Ticket();
+        t.setSubject("Checkout down " + System.nanoTime());
+        t.setAccountId("acc-bright");
+        t.setPriority("URGENT");
+        t.setStatus("OPEN");
+        tickets.create(t);
+        assertThat(store.findAll("notifications").stream()
+                .anyMatch(n -> "URGENT_TICKET".equals(n.get("type")) && String.valueOf(n.get("subject")).contains(t.getSubject()))).isTrue();
+    }
+
