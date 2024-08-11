@@ -51,3 +51,21 @@ class CrmWorkflowTest {
                 .anyMatch(n -> "URGENT_TICKET".equals(n.get("type")) && String.valueOf(n.get("subject")).contains(t.getSubject()))).isTrue();
     }
 
+    private Lead newLead(String company) {
+        Lead l = new Lead();
+        l.setName("Nadeesha Perera");
+        l.setCompany(company);
+        l.setEmail("nadeesha@example.com");
+        l.setStatus("QUALIFIED");
+        l.setEstimatedValue(18000.0);
+        return leads.create(l);
+    }
+
+    @Test
+    void dealProbabilityFollowsTheStage() {
+        Deal d = new Deal();
+        d.setTitle("Test deal");
+        d.setStage("NEGOTIATION");
+        assertThat(dealService.create(d).getProbability()).isEqualTo(70);
+    }
+
