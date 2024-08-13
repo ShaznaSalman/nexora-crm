@@ -69,3 +69,21 @@ class CrmWorkflowTest {
         assertThat(dealService.create(d).getProbability()).isEqualTo(70);
     }
 
+    @Test
+    @WithMockUser(roles = "MANAGER")
+    void convertingALeadCreatesAccountContactAndDealOnce() throws Exception {
+        String company = "Convert Co " + System.nanoTime();
+        Lead lead = newLead(company);
+        long contactsBefore = contacts.count();
+
+        mvc.perform(post("/api/leads/" + lead.getId() + "/convert"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.dealId").exists());
+
+        assertThat(leads.findById(lead.getId()).getStatus()).isEqualTo("CONVERTED");
+        assertThat(contacts.count()).isEqualTo(contactsBefore + 1);
+        Deal deal = deals.findAll().stream().filter(d -> (company + " - new business").equals(d.getTitle())).findFirst().orElseThrow();
+        assertThat(deal.getAmount()).isEqualTo(18000.0);
+        assertThat(deal.getAccountName()).isEqualTo(company);
+        assertThat(deal.getProbability()).isEqualTo(10);
+
