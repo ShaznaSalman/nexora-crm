@@ -99,3 +99,19 @@ class CrmWorkflowTest {
                 .andExpect(jsonPath("$.accountId").value("acc-helix"));
     }
 
+    @Test
+    @WithMockUser(roles = "STAFF")
+    void staffCannotConvertLeads() throws Exception {
+        Lead lead = newLead("Staff Co");
+        mvc.perform(post("/api/leads/" + lead.getId() + "/convert")).andExpect(status().isForbidden());
+    }
+
+    @Test
+    @WithMockUser(roles = "STAFF")
+    void pipelineReportIsAPdf() throws Exception {
+        byte[] pdf = mvc.perform(get("/api/reports/pipeline.pdf"))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsByteArray();
+        assertThat(new String(pdf, 0, 4)).isEqualTo("%PDF");
+    }
+}
