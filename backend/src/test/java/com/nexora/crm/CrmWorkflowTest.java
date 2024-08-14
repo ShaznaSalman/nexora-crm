@@ -87,3 +87,15 @@ class CrmWorkflowTest {
         assertThat(deal.getAccountName()).isEqualTo(company);
         assertThat(deal.getProbability()).isEqualTo(10);
 
+        mvc.perform(post("/api/leads/" + lead.getId() + "/convert")).andExpect(status().isConflict());
+    }
+
+    @Test
+    @WithMockUser(roles = "MANAGER")
+    void conversionReusesAnExistingAccount() throws Exception {
+        Lead lead = newLead("HelixSoft");
+        mvc.perform(post("/api/leads/" + lead.getId() + "/convert"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.accountId").value("acc-helix"));
+    }
+
