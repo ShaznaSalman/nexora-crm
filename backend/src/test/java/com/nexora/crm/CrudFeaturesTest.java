@@ -26,3 +26,19 @@ class CrudFeaturesTest {
     @Autowired
     ContactService contactService;
 
+    @Test
+    void pagingReturnsOnePageAndTheTotal() {
+        long total = accountService.repository().count();
+        var page = accountService.page(null, 0, 1, "name", "asc");
+        assertThat(page.content()).hasSize(1);
+        assertThat(page.totalElements()).isEqualTo(total);
+        assertThat(page.totalPages()).isEqualTo((int) total);
+    }
+
+    @Test
+    void sortingWorksBothWays() {
+        var asc = accountService.page(null, 0, 100, "name", "asc").content();
+        var desc = accountService.page(null, 0, 100, "name", "desc").content();
+        assertThat(asc.get(0).getId()).isEqualTo(desc.get(desc.size() - 1).getId());
+    }
+
