@@ -42,3 +42,20 @@ class CrudFeaturesTest {
         assertThat(asc.get(0).getId()).isEqualTo(desc.get(desc.size() - 1).getId());
     }
 
+    @Test
+    void linksToUnknownRecordsAreRejected() {
+        Contact e = new Contact();
+        e.setAccountId("no-such-id");
+        assertThatThrownBy(() -> contactService.create(e)).isInstanceOf(BadRequestException.class);
+    }
+
+    @Test
+    @WithMockUser(roles = "STAFF")
+    void csvExportHasAHeaderRow() throws Exception {
+        String csv = mvc.perform(get("/api/accounts/export.csv"))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Content-Disposition", "attachment; filename=\"accounts.csv\""))
+                .andReturn().getResponse().getContentAsString();
+        assertThat(csv.lines().findFirst().orElse("")).contains("id").contains("name");
+    }
+}
