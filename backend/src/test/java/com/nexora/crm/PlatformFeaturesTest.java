@@ -59,3 +59,20 @@ class PlatformFeaturesTest {
 
     // ---- paging ----
 
+    @Test
+    @WithMockUser(roles = "STAFF")
+    void sortingByAnUnknownFieldIsRejected() throws Exception {
+        mvc.perform(get("/api/accounts").param("sort", "passwordHash")).andExpect(status().isBadRequest());
+    }
+
+    @Test
+    @WithMockUser(roles = "STAFF")
+    void defaultOrderIsNewestFirst() throws Exception {
+        JsonNode page = json.readTree(mvc.perform(get("/api/accounts").param("size", "100"))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString());
+        JsonNode rows = page.get("content");
+        for (int i = 1; i < rows.size(); i++) {
+            assertThat(rows.get(i - 1).get("createdAt").asText()).isGreaterThanOrEqualTo(rows.get(i).get("createdAt").asText());
+        }
+    }
+
