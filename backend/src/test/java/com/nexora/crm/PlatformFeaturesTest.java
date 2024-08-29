@@ -76,3 +76,16 @@ class PlatformFeaturesTest {
         }
     }
 
+    // ---- audit log ----
+
+    @Test
+    @WithMockUser(username = "alice", roles = "ADMIN")
+    void changesAreWrittenToTheAuditLogWithTheUser() throws Exception {
+        String id = firstRecordId();
+        String before = mvc.perform(get("/api/accounts/" + id)).andReturn().getResponse().getContentAsString();
+        Map<?, ?> record = json.readValue(before, Map.class);
+        @SuppressWarnings("unchecked") Map<String, Object> body = (Map<String, Object>) record;
+        body.put("name", body.get("name") + " (edited)");
+        mvc.perform(put("/api/accounts/" + id).contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsString(body)))
+                .andExpect(status().isOk());
+
