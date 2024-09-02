@@ -106,3 +106,21 @@ class PlatformFeaturesTest {
 
     // ---- attachments ----
 
+    @Test
+    @WithMockUser(roles = "STAFF")
+    void filesCanBeAttachedListedAndDownloaded() throws Exception {
+        String id = firstRecordId();
+        MockMultipartFile file = new MockMultipartFile("file", "receipt.txt", "text/plain", "hello attachment".getBytes());
+        String created = mvc.perform(multipart("/api/attachments").file(file).param("collection", "accounts").param("recordId", id))
+                .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+        String attachmentId = json.readTree(created).get("id").asText();
+
+        mvc.perform(get("/api/attachments").param("collection", "accounts").param("recordId", id))
+                .andExpect(status().isOk()).andExpect(jsonPath("$[?(@.id=='" + attachmentId + "')].fileName").value("receipt.txt"));
+        String content = mvc.perform(get("/api/attachments/" + attachmentId + "/download"))
+                .andExpect(status().isOk()).andExpect(header().string("X-Content-Type-Options", "nosniff"))
+                .andReturn().getResponse().getContentAsString();
+        assertThat(content).isEqualTo("hello attachment");
+        mvc.perform(delete("/api/attachments/" + attachmentId)).andExpect(status().isForbidden());
+    }
+
