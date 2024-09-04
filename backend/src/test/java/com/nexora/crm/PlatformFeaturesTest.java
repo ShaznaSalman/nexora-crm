@@ -152,3 +152,13 @@ class PlatformFeaturesTest {
         String first = login.get("token").asText();
         mvc.perform(get("/api/dashboard").header("Authorization", "Bearer " + first)).andExpect(status().isForbidden());
 
+        mvc.perform(post("/api/auth/password").header("Authorization", "Bearer " + first).contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(Map.of("currentPassword", "temporary1", "newPassword", "short"))))
+                .andExpect(status().isBadRequest());
+        String changed = mvc.perform(post("/api/auth/password").header("Authorization", "Bearer " + first).contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(Map.of("currentPassword", "temporary1", "newPassword", "my-own-password"))))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        String fresh = json.readTree(changed).get("token").asText();
+        mvc.perform(get("/api/dashboard").header("Authorization", "Bearer " + fresh)).andExpect(status().isOk());
+    }
+
