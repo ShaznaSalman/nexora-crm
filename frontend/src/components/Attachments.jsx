@@ -14,3 +14,11 @@ export default function Attachments({ collection, recordId }) {
   const [busy, setBusy] = useState(false);
   const input = useRef(null);
 
+  const load = useCallback(() => {
+    api.attachments(collection, recordId)
+      .then(setFiles)
+      .catch(async e => { setFiles([]); setError(await errorMessage(e)); });
+  }, [collection, recordId]);
+
+  useEffect(load, [load]);
+
