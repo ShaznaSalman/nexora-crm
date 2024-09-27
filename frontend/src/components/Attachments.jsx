@@ -22,3 +22,20 @@ export default function Attachments({ collection, recordId }) {
 
   useEffect(load, [load]);
 
+  async function upload(e) {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    if (file.size > MAX_BYTES) return setError('Files can be at most 10 MB.');
+    setBusy(true);
+    setError('');
+    try {
+      await api.uploadAttachment(collection, recordId, file);
+      load();
+    } catch (err) {
+      setError(await errorMessage(err));
+    } finally {
+      setBusy(false);
+    }
+  }
+
