@@ -23,3 +23,29 @@ export default function Dashboard() {
   if (error) return <div className="alert">Could not load the dashboard: {error}. Is the backend running?</div>;
   if (!data) return <p className="muted">Loading dashboard…</p>;
 
+  return (
+    <>
+      <header className="page-head">
+        <div>
+          <h1>Dashboard</h1>
+          <p className="muted">Overview of every module · data store: <b>{data.dataStore}</b></p>
+        </div>
+        <div className="actions">
+          {config.reports.map(r => <button key={r.url} className="btn" onClick={() => download(r)}>⬇ {r.label}</button>)}
+        </div>
+      </header>
+
+      <section className="kpis">
+        {config.entities.map(e => {
+          const s = data.collections[e.key] || {};
+          const sumLabel = e.fields.find(f => f.name === e.sumField)?.label;
+          return (
+            <Link key={e.key} to={`/${e.path}`} className="kpi">
+              <span>{e.label}</span>
+              <strong>{s.count ?? 0}</strong>
+              {e.sumField && <small>{sumLabel}: {formatTotal(s.total)}</small>}
+            </Link>
+          );
+        })}
+      </section>
+
