@@ -49,3 +49,27 @@ export default function Dashboard() {
         })}
       </section>
 
+      <section className="breakdowns">
+        {config.entities.filter(e => e.statusField).map(e => {
+          const s = data.collections[e.key] || {};
+          const entries = Object.entries(s.breakdown || {});
+          const max = Math.max(1, ...entries.map(([, n]) => n));
+          const label = e.fields.find(f => f.name === e.statusField)?.label;
+          return (
+            <div key={e.key} className="card">
+              <h3>{e.label} by {label?.toLowerCase()}</h3>
+              {entries.length === 0 && <p className="muted">No records yet.</p>}
+              {entries.map(([k, n]) => (
+                <div key={k} className="bar-row">
+                  <span>{pretty(k)}</span>
+                  <div className="bar"><div style={{ width: `${(n / max) * 100}%` }} /></div>
+                  <b>{n}</b>
+                </div>
+              ))}
+            </div>
+          );
+        })}
+      </section>
+    </>
+  );
+}
