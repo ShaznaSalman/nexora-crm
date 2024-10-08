@@ -17,3 +17,16 @@ export function toPayload(entity, values) {
   return out;
 }
 
+/** Loads the options for every link field (e.g. the customer list for a sales order). */
+function useRefOptions(entity) {
+  const [options, setOptions] = useState({});
+  useEffect(() => {
+    entity.fields.filter(f => f.type === 'ref').forEach(f => {
+      api.list(f.refPath, { size: 1000, sort: f.refDisplay[0], dir: 'asc' })
+        .then(r => setOptions(o => ({ ...o, [f.name]: r.content.map(x => ({ id: x.id, label: f.refDisplay.map(k => x[k]).filter(Boolean).join(' ') })) })))
+        .catch(() => setOptions(o => ({ ...o, [f.name]: [] })));
+    });
+  }, [entity]);
+  return options;
+}
+
