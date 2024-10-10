@@ -30,3 +30,11 @@ function useRefOptions(entity) {
   return options;
 }
 
+export default function EntityForm({ entity, initial, onSave, onClose }) {
+  const [values, setValues] = useState({ ...blank(entity), ...initial, ...(entity.adminOnly ? { password: '' } : {}) });
+  const [error, setError] = useState('');
+  const [saving, setSaving] = useState(false);
+  const refOptions = useRefOptions(entity);
+  const isNew = !initial.id;
+  const set = (name, v) => setValues(s => ({ ...s, [name]: v }));
+
