@@ -26,3 +26,19 @@ export default function EntityPage({ entity }) {
 
   const fail = async e => setError(await errorMessage(e));
 
+  const load = useCallback(() => {
+    setLoading(true);
+    const params = { page, size, ...(query ? { q: query } : {}), ...(sort.field ? { sort: sort.field, dir: sort.dir } : {}) };
+    api.list(entity.path, params)
+      .then(r => { setData(r); setError(''); })
+      .catch(fail)
+      .finally(() => setLoading(false));
+  }, [entity.path, query, page, size, sort]);
+
+  useEffect(() => {
+    const t = setTimeout(load, 200);
+    return () => clearTimeout(t);
+  }, [load]);
+
+  useEffect(() => setPage(0), [query, size]);
+
