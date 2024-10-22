@@ -42,3 +42,17 @@ export default function EntityPage({ entity }) {
 
   useEffect(() => setPage(0), [query, size]);
 
+  function toggleSort(field) {
+    if (entity.noSort) return;
+    const key = sortKey(field);
+    setSort(s => (s.field === key ? { field: key, dir: s.dir === 'asc' ? 'desc' : 'asc' } : { field: key, dir: 'asc' }));
+  }
+
+  async function save(values) {
+    if (values.id) await api.update(entity.path, values.id, values);
+    else await api.create(entity.path, values);
+    setEditing(null);
+    setNotice(`${entity.singular} saved.`);
+    load();
+  }
+
