@@ -56,3 +56,14 @@ export default function EntityPage({ entity }) {
     load();
   }
 
+  async function remove(row) {
+    if (!window.confirm(`Delete this ${entity.singular.toLowerCase()}? This cannot be undone.`)) return;
+    try {
+      await api.remove(entity.path, row.id);
+      setNotice(`${entity.singular} deleted.`);
+      load();
+    } catch (e) {
+      fail(e);
+    }
+  }
+
