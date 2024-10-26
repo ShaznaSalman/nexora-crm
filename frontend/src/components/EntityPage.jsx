@@ -92,3 +92,11 @@ export default function EntityPage({ entity }) {
     }
   }
 
+  async function download(url, filename, params) {
+    try {
+      await api.download(url, filename, params);
+    } catch (e) {
+      fail(e);
+    }
+  }
+
