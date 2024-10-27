@@ -100,3 +100,30 @@ export default function EntityPage({ entity }) {
     }
   }
 
+  const visibleActions = row => (entity.actions || []).filter(a =>
+    can(a.roles) && (!a.showWhen || a.showWhen.values.includes(row[a.showWhen.field])));
+  const from = data.totalElements === 0 ? 0 : page * size + 1;
+  const to = Math.min((page + 1) * size, data.totalElements);
+
+  return (
+    <>
+      <header className="page-head">
+        <div>
+          <h1>{entity.label}</h1>
+          <p className="muted">{entity.group} · {data.totalElements} record{data.totalElements === 1 ? '' : 's'}</p>
+        </div>
+        <div className="actions">
+          <input className="search" placeholder="Search…" value={query} onChange={e => setQuery(e.target.value)} />
+          {(entity.pageActions || []).filter(a => can(a.roles)).map(a => (
+            <button key={a.path} className="btn" onClick={() => runPageAction(a)}>{a.label}</button>
+          ))}
+          {!entity.adminOnly && !readOnly && (
+            <button className="btn" onClick={() => download(`/${entity.path}/export.csv`, `${entity.key}.csv`, query ? { q: query } : undefined)}>⬇ CSV</button>
+          )}
+          {!readOnly && <button className="btn primary" onClick={() => setEditing({})}>+ New {entity.singular}</button>}
+        </div>
+      </header>
+
+      {error && <div className="alert" onClick={() => setError('')}>{error}</div>}
+      {notice && !error && <div className="notice" onClick={() => setNotice('')}>{notice}</div>}
+
