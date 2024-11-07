@@ -14,3 +14,22 @@ vi.mock('../api.js', () => ({
 const entity = config.entities[0];
 const row = { id: 'r1', [entity.title]: 'Alpha row' };
 
+beforeEach(() => {
+  role.current = 'STAFF';
+  api.list.mockReset();
+  api.list.mockResolvedValue({ content: [row], totalElements: 1, totalPages: 1 });
+});
+
+describe(`EntityPage (${entity.label})`, () => {
+  it('shows the rows the API returns', async () => {
+    render(<EntityPage entity={entity} />);
+    expect(await screen.findByText('Alpha row')).toBeInTheDocument();
+    expect(screen.getByText('1–1 of 1')).toBeInTheDocument();
+  });
+
+  it('hides Delete from staff and shows it to admins', async () => {
+    const { unmount } = render(<EntityPage entity={entity} />);
+    await screen.findByText('Alpha row');
+    expect(screen.queryByRole('button', { name: 'Delete' })).not.toBeInTheDocument();
+    unmount();
+
