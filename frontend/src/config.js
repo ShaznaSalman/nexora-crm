@@ -504,3 +504,92 @@ const config = {
   ]
 };
 
+export const usersEntity = {
+  "key": "users",
+  "path": "users",
+  "label": "Users",
+  "group": "Administration",
+  "title": "username",
+  "singular": "User",
+  "adminOnly": true,
+  "actions": [],
+  "pageActions": [],
+  "pdf": null,
+  "fields": [
+    {
+      "name": "username",
+      "type": "string",
+      "label": "Username",
+      "required": true
+    },
+    {
+      "name": "fullName",
+      "type": "string",
+      "label": "Full Name",
+      "required": true
+    },
+    {
+      "name": "role",
+      "type": "enum",
+      "label": "Role",
+      "values": [
+        "STAFF",
+        "MANAGER",
+        "ADMIN"
+      ]
+    },
+    {
+      "name": "mustChangePassword",
+      "type": "boolean",
+      "label": "Must change password",
+      "readOnly": true
+    },
+    {
+      "name": "password",
+      "type": "password",
+      "label": "Password (user must change it at next sign-in)"
+    }
+  ]
+};
+
+export const auditEntity = {
+  "key": "auditLog",
+  "path": "audit-log",
+  "label": "Audit log",
+  "group": "Administration",
+  "title": "summary",
+  "singular": "Entry",
+  "readOnly": true,
+  "noSort": true,
+  "actions": [],
+  "pageActions": [],
+  "pdf": null,
+  "fields": [
+    {
+      "name": "createdAt",
+      "type": "datetime",
+      "label": "When"
+    },
+    {
+      "name": "user",
+      "type": "string",
+      "label": "User"
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "label": "Action"
+    },
+    {
+      "name": "collection",
+      "type": "string",
+      "label": "Module"
+    },
+    {
+      "name": "summary",
+      "type": "text",
+      "label": "Change"
+    }
+  ]
+};
+
