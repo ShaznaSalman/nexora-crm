@@ -9,3 +9,23 @@ A traditional three-tier CRM system.
 
 ## Modules
 
+| Group | Module | REST endpoint |
+|---|---|---|
+| Customers | Accounts | `/api/accounts` |
+| Customers | Contacts | `/api/contacts` |
+| Sales | Leads | `/api/leads` |
+| Sales | Deals | `/api/deals` |
+| Engagement | Activities | `/api/activities` |
+| Marketing | Campaigns | `/api/campaigns` |
+| Service | Support Tickets | `/api/tickets` |
+| Administration | Users (admin only) | `/api/users` |
+| — | Dashboard | `/api/dashboard` |
+
+Every module endpoint supports:
+
+- `GET ?q=&page=&size=&sort=&dir=`: search, sort and page
+- `GET /export.csv?q=`: CSV download
+- `GET /{id}`, `POST`, `PUT /{id}`, `DELETE /{id}`
+
+Records link to each other by id (for example a sales order's `customerId`). The service checks that the linked record exists and stores its display name next to the id (`customerName`) for fast tables and search.
+
