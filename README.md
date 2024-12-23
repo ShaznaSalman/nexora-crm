@@ -29,3 +29,19 @@ Every module endpoint supports:
 
 Records link to each other by id (for example a sales order's `customerId`). The service checks that the linked record exists and stores its display name next to the id (`customerName`) for fast tables and search.
 
+## Business rules
+
+- Managers can **convert a lead**. This creates (or reuses) the account, a contact and an opening deal, then marks the lead Converted.
+- Deal probability follows the stage: Prospecting 10%, Proposal 40%, Negotiation 70%, Won 100%.
+- The **pipeline report** (PDF, from the dashboard) shows value and weighted forecast by stage, plus every open deal.
+
+## Reliability, audit and alerts
+
+- **Transactions:** a change, the business rules it triggers (for example stock movements) and its audit entry are saved together, or not at all. With Firestore this uses Firestore transactions, so Firestore retries if someone else changed the same records at the same moment. Workflow actions such as converting a lead are a single transaction too.
+- **Audit log:** every create, update, delete, upload and workflow action records who did it, when, and which fields changed (old -> new). Managers and admins see it under Administration -> Audit log.
+- **Email alerts:** urgent support tickets. Alerts are queued in the `notifications` collection together with the change, then emailed within 30 seconds. Configure SMTP with `SPRING_MAIL_HOST`, `SPRING_MAIL_PORT`, `SPRING_MAIL_USERNAME`, `SPRING_MAIL_PASSWORD` and set `ALERT_EMAILS` (comma-separated). Without SMTP, alerts are written to the log and shown under Administration -> Email alerts.
+- **Attachments:** open any saved record to attach files (PDF, images, Office documents, CSV, text; 10 MB max). Files go to Firebase Storage when `FIREBASE_STORAGE_BUCKET` is set, otherwise to `FILES_DIR` on disk. Only admins can remove them.
+- **Paging:** without a search term, list pages are read with a Firestore query (`orderBy` + `offset` + `limit`, plus a `count()`), so only one page is transferred. Searching still filters in the API, because Firestore has no substring search. Sorting by a new field may need a Firestore index; the error message links to the console page that creates it.
+
+## Sign-in and roles
+
