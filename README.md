@@ -61,3 +61,20 @@ Every API call except `POST /api/auth/login` needs `Authorization: Bearer <token
 
 **Backend** (needs JDK 17+; the Maven wrapper downloads Maven for you):
 
+```bash
+cd backend
+./mvnw spring-boot:run        # Windows: mvnw.cmd spring-boot:run
+```
+
+The API starts on http://localhost:8082 and seeds demo data.
+
+**Frontend** (Node 18+):
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open http://localhost:5174 and sign in.
+
