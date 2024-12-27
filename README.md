@@ -78,3 +78,21 @@ npm run dev
 
 Open http://localhost:5174 and sign in.
 
+**Tests**
+
+- Backend: `./mvnw test`. Covers sign-in, roles, password rules and lockout, transactions, the audit log, attachments, paging/sorting, link validation, CSV export, and this app's business rules, alerts and PDFs.
+- Frontend: `npm test` (Vitest + React Testing Library). Covers formatting, error messages, sign-in and password screens, the table (rows, role-based buttons, sorting, search) and the form (link dropdowns, attachments).
+
+**Docker:** `docker compose up --build` runs the production build. See [DEPLOY.md](DEPLOY.md) for Docker and Google Cloud Run.
+
+## Connect Firebase
+
+1. Create a project at https://console.firebase.google.com and enable **Cloud Firestore**.
+2. Project settings → Service accounts → **Generate new private key**. Save the JSON outside the repo.
+3. Start the backend with the path to it:
+
+```powershell
+$env:FIREBASE_CREDENTIALS = "C:\keys\crm-service-account.json"
+./mvnw spring-boot:run
+```
+
