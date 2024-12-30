@@ -96,3 +96,13 @@ $env:FIREBASE_CREDENTIALS = "C:\keys\crm-service-account.json"
 ./mvnw spring-boot:run
 ```
 
+Each module is its own Firestore collection (`accounts`, `contacts`, `leads`, `deals`, `activities`, `campaigns`, `tickets`, plus `users`).
+
+**Limits to know about:**
+- Searching reads the whole collection, because Firestore has no substring search. For very large collections, add a search service such as Algolia or Typesense.
+- Firestore `offset` paging still counts skipped documents as reads, so very deep pages cost more.
+- Rules that read a whole collection inside a transaction (for example the leave-overlap check) suit departmental data sizes.
+- Uploaded files are stored before their database record. If saving the record fails, the file is left behind (harmless, but not cleaned up).
+
+## Project layout
+
