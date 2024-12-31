@@ -106,3 +106,24 @@ Each module is its own Firestore collection (`accounts`, `contacts`, `leads`, `d
 
 ## Project layout
 
+```
+backend/src/main/java/com/nexora/crm/
+  config/       Firebase, CORS, demo-data seeder
+  security/     token sign-in, roles, users, password rules
+  audit/        audit log
+  notify/       email alert outbox
+  files/        attachments (Firebase Storage or local disk)
+  controller/   REST controllers, workflow actions, PDFs, dashboard
+  service/      CRUD services, link checks, computed fields, BeforeSaveEvent
+  repository/   one repository per Firestore collection
+  model/        entities with validation
+  report/       PDF builder
+  data/         DataStore port: Firestore and in-memory adapters
+  exception/    error handling
+backend/src/test/java/...   integration tests
+frontend/src/
+  config.js     module and field definitions
+  auth.jsx      sign-in state
+  components/   Login, ChangePassword, Dashboard, EntityPage (table), EntityForm (modal), Attachments
+  __tests__/    Vitest tests
+```
