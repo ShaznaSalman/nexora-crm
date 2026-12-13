@@ -1,6 +1,15 @@
 # Nexora CRM: Customer Relationship Management
 
+[![CI](https://github.com/ShaznaSalman/nexora-crm/actions/workflows/ci.yml/badge.svg)](https://github.com/ShaznaSalman/nexora-crm/actions/workflows/ci.yml)
+
 A traditional three-tier CRM system.
+
+![sign in](docs/screenshots/01-sign-in.png)
+![dashboard](docs/screenshots/02-dashboard.png)
+![leads](docs/screenshots/03-leads.png)
+![deal board](docs/screenshots/04-deal-board.png)
+![deals](docs/screenshots/05-deals.png)
+![audit log](docs/screenshots/06-audit-log.png)
 
 - **Backend:** Java 17, Spring Boot 3.2 (controller → service → repository → data store), Spring Security, Bean Validation, Spring Mail, Lombok, OpenPDF
 - **Database:** Firebase Cloud Firestore via the Firebase Admin SDK (falls back to an in-memory store when no credentials are set)
@@ -34,6 +43,15 @@ Records link to each other by id (for example a sales order's `customerId`). The
 - Managers can **convert a lead**. This creates (or reuses) the account, a contact and an opening deal, then marks the lead Converted.
 - Deal probability follows the stage: Prospecting 10%, Proposal 40%, Negotiation 70%, Won 100%.
 - The **pipeline report** (PDF, from the dashboard) shows value and weighted forecast by stage, plus every open deal.
+- The **deal board** shows deals as cards in one column per stage. Drag a card to another column to move it.
+
+## Dashboard
+
+Summary cards for every module, plus charts: pipeline value by stage, leads by source, tickets by priority, campaign budget by channel. The numbers are calculated by the API (`GET /api/dashboard`).
+
+## Public demo
+
+Set `DEMO_LOGIN=true` on the API to add a **Try the demo** button to the sign-in page. It signs visitors in as a shared `demo` manager (can use every workflow, cannot delete records or manage users). Leave it off for anything private.
 
 ## Reliability, audit and alerts
 

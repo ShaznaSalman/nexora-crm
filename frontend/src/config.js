@@ -23,6 +23,7 @@ const config = {
       "actions": [],
       "pageActions": [],
       "pdf": null,
+      "board": null,
       "fields": [
         {
           "name": "name",
@@ -88,6 +89,7 @@ const config = {
       "actions": [],
       "pageActions": [],
       "pdf": null,
+      "board": null,
       "fields": [
         {
           "name": "firstName",
@@ -168,6 +170,7 @@ const config = {
       ],
       "pageActions": [],
       "pdf": null,
+      "board": null,
       "fields": [
         {
           "name": "name",
@@ -239,6 +242,12 @@ const config = {
       "actions": [],
       "pageActions": [],
       "pdf": null,
+      "board": {
+        "field": "stage",
+        "title": "title",
+        "subtitle": "accountName",
+        "amount": "amount"
+      },
       "fields": [
         {
           "name": "title",
@@ -308,6 +317,7 @@ const config = {
       "actions": [],
       "pageActions": [],
       "pdf": null,
+      "board": null,
       "fields": [
         {
           "name": "subject",
@@ -376,6 +386,7 @@ const config = {
       "actions": [],
       "pageActions": [],
       "pdf": null,
+      "board": null,
       "fields": [
         {
           "name": "name",
@@ -439,6 +450,7 @@ const config = {
       "actions": [],
       "pageActions": [],
       "pdf": null,
+      "board": null,
       "fields": [
         {
           "name": "subject",
